@@ -1,145 +1,435 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #f4f7fb !important;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.login-pf-page {
+    margin: 0;
     min-height: 100vh;
-    background: linear-gradient(90deg, #f4f7fb 0%, #f4f7fb 48%, #ffffff 48%, #ffffff 100%);
+    background: #111415;
+    color: #e1e3e4;
+    font-family: "Work Sans", Arial, Helvetica, sans-serif;
 }
 
-#kc-header {
-    display: none;
-}
-
-#kc-content {
-    width: 100%;
-}
-
-#kc-content-wrapper {
+.alarido-login-page {
+    min-height: 100vh;
     display: flex;
+    background: #111415;
+}
+
+/* Painel esquerdo */
+.alarido-brand-panel {
+    width: 50%;
     min-height: 100vh;
+    position: relative;
+    display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding-right: 10%;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #111415 0%, #002147 100%);
+}
+
+.alarido-brand-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(174, 199, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 2px 2px, rgba(174, 199, 246, 0.25) 1px, transparent 0);
+    background-size: auto, 32px 32px;
+    opacity: 0.55;
+}
+
+.alarido-brand-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, rgba(0, 33, 71, 0.45), transparent);
+}
+
+.alarido-brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    padding: 48px;
+    text-align: center;
+}
+
+.alarido-logo-glow {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alarido-logo-glow::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: rgba(174, 199, 246, 0.20);
+    filter: blur(28px);
+}
+
+.alarido-logo {
+    position: relative;
+    z-index: 2;
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+}
+
+.alarido-brand-content h1 {
+    margin: 0 0 12px;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #e1e3e4;
+}
+
+.alarido-brand-content p {
+    margin: 0;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 26px;
+    line-height: 1.45;
+    font-style: italic;
+    color: #c4c6cf;
+}
+
+/* Painel direito */
+.alarido-form-panel {
+    flex: 1;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    background:
+        radial-gradient(circle at bottom right, rgba(174, 199, 246, 0.08), transparent 34%),
+        #111415;
+}
+
+.alarido-mobile-brand {
+    display: none;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.alarido-mobile-logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.alarido-mobile-brand h2 {
+    margin: 0;
+    color: #aec7f6;
+    font-size: 24px;
+}
+
+.alarido-login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid rgba(174, 199, 246, 0.20);
+    background: rgba(29, 32, 33, 0.86);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 45px -18px rgba(174, 199, 246, 0.32);
+}
+
+.alarido-card-header {
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.alarido-card-header h2 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #e1e3e4;
+}
+
+.alarido-card-header p {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(196, 198, 207, 0.82);
+}
+
+.alarido-alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.alarido-alert-error {
+    background: rgba(255, 180, 171, 0.12);
+    border: 1px solid rgba(255, 180, 171, 0.28);
+    color: #ffb4ab;
+}
+
+.alarido-alert-success {
+    background: rgba(174, 199, 246, 0.12);
+    border: 1px solid rgba(174, 199, 246, 0.28);
+    color: #d6e3ff;
+}
+
+.alarido-field {
+    margin-bottom: 18px;
+}
+
+.alarido-field label,
+.alarido-label-row label {
+    display: block;
+    margin-bottom: 7px;
+    padding-left: 4px;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(196, 198, 207, 0.75);
+}
+
+.alarido-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.alarido-forgot-link {
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #e9c349;
+    text-decoration: none;
+}
+
+.alarido-forgot-link:hover {
+    color: #ffe088;
+    text-decoration: underline;
+}
+
+.alarido-input-wrapper {
     position: relative;
 }
 
-#kc-content-wrapper::before {
-    content: "ALARIDO";
+.alarido-input-icon {
     position: absolute;
-    left: 9%;
-    top: 42%;
+    left: 13px;
+    top: 50%;
     transform: translateY(-50%);
-    font-size: 72px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #222;
-}
-
-#kc-content-wrapper::after {
-    content: "Sistema Alarido";
-    position: absolute;
-    left: 13%;
-    bottom: 9%;
-    font-size: 20px;
-    color: #1f2937;
-}
-
-.login-pf-page .card-pf {
-    width: 440px;
-    max-width: 440px;
-    border: none;
-    border-radius: 8px;
-    padding: 42px 40px;
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
-    background: #ffffff;
-}
-
-#kc-page-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #111827;
-    text-align: left;
-    margin-bottom: 28px;
-}
-
-.pf-v5-c-form__label,
-.pf-c-form__label,
-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #374151;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-input[type="text"],
-input[type="password"],
-input[type="email"] {
-    height: 48px;
-    border: 1px solid #d1d5db !important;
-    border-radius: 0 !important;
-    background: #f3f4f6 !important;
     font-size: 15px;
-    color: #111827;
-    padding: 0 14px;
+    opacity: 0.72;
+    pointer-events: none;
 }
 
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus {
-    border-color: #8b0053 !important;
-    box-shadow: 0 0 0 1px #8b0053 !important;
-}
-
-#kc-login,
-input[type="submit"] {
+.alarido-input-wrapper input {
+    width: 100%;
     height: 52px;
-    border-radius: 8px !important;
-    border: none !important;
-    background: linear-gradient(90deg, #9b0f61, #5d006f) !important;
-    color: #ffffff !important;
-    font-weight: 700;
-    letter-spacing: 1px;
+    border-radius: 10px;
+    border: 1px solid rgba(142, 144, 153, 0.42);
+    background: rgba(12, 15, 16, 0.62);
+    color: #e1e3e4;
+    outline: none;
+    padding: 0 14px 0 44px;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+.alarido-input-wrapper input::placeholder {
+    color: rgba(196, 198, 207, 0.36);
+}
+
+.alarido-input-wrapper input:focus {
+    border-color: #aec7f6;
+    box-shadow: 0 0 0 4px rgba(174, 199, 246, 0.13);
+}
+
+.alarido-remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 6px 0 22px;
+    padding-left: 4px;
+}
+
+.alarido-remember input {
+    width: 16px;
+    height: 16px;
+    accent-color: #e9c349;
+}
+
+.alarido-remember label {
+    font-size: 14px;
+    color: rgba(196, 198, 207, 0.85);
+    cursor: pointer;
+}
+
+.alarido-submit {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #e9c349, #ffe088);
+    color: #3c2f00;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    box-shadow: 0 10px 20px rgba(93, 0, 111, 0.25);
+    box-shadow: 0 16px 30px rgba(233, 195, 73, 0.12);
+    transition: 0.24s ease;
 }
 
-#kc-login:hover,
-input[type="submit"]:hover {
-    opacity: 0.95;
+.alarido-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 34px rgba(233, 195, 73, 0.22);
 }
 
-#kc-social-providers {
-    margin-top: 24px;
+.alarido-submit:active {
+    transform: translateY(0);
 }
 
-#kc-social-providers a {
-    border-radius: 8px;
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #111827;
+.alarido-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 16px;
+    color: rgba(196, 198, 207, 0.55);
+    font-size: 12px;
+}
+
+.alarido-divider::before,
+.alarido-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(142, 144, 153, 0.28);
+}
+
+.alarido-social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alarido-social-button {
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(174, 199, 246, 0.20);
+    background: rgba(12, 15, 16, 0.52);
+    color: #e1e3e4;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     font-weight: 600;
+    transition: 0.24s ease;
 }
 
+.alarido-social-button:hover {
+    border-color: rgba(174, 199, 246, 0.55);
+    background: rgba(174, 199, 246, 0.08);
+}
+
+.alarido-social-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #111415;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.alarido-register {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.alarido-register p {
+    margin: 0;
+    font-size: 14px;
+    color: #c4c6cf;
+}
+
+.alarido-register a {
+    color: #aec7f6;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.alarido-register a:hover {
+    text-decoration: underline;
+}
+
+.alarido-footer {
+    margin-top: 42px;
+    text-align: center;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(196, 198, 207, 0.38);
+}
+
+.alarido-footer span {
+    opacity: 0.65;
+}
+
+/* Responsivo */
 @media (max-width: 900px) {
-    .login-pf-page {
-        background: #f4f7fb !important;
+    .alarido-login-page {
+        display: block;
     }
 
-    #kc-content-wrapper {
-        justify-content: center;
-        padding: 24px;
-    }
-
-    #kc-content-wrapper::before,
-    #kc-content-wrapper::after {
+    .alarido-brand-panel {
         display: none;
     }
 
-    .login-pf-page .card-pf {
-        width: 100%;
-        max-width: 420px;
+    .alarido-form-panel {
+        min-height: 100vh;
+        padding: 32px 18px;
+    }
+
+    .alarido-mobile-brand {
+        display: block;
+    }
+
+    .alarido-login-card {
+        max-width: 430px;
+        padding: 24px;
+    }
+
+    .alarido-card-header {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .alarido-login-card {
+        padding: 22px 18px;
+    }
+
+    .alarido-card-header h2 {
+        font-size: 22px;
+    }
+
+    .alarido-footer {
+        margin-top: 28px;
     }
 }
