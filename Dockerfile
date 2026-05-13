@@ -6,6 +6,8 @@ ENV KC_METRICS_ENABLED=true
 
 WORKDIR /opt/keycloak
 
+COPY themes/alarido /opt/keycloak/themes/alarido
+
 RUN /opt/keycloak/bin/kc.sh build
 
 FROM quay.io/keycloak/keycloak:latest

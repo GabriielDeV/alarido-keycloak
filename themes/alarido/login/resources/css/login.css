@@ -1,0 +1,145 @@
+body {
+    background: #f4f7fb !important;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-pf-page {
+    min-height: 100vh;
+    background: linear-gradient(90deg, #f4f7fb 0%, #f4f7fb 48%, #ffffff 48%, #ffffff 100%);
+}
+
+#kc-header {
+    display: none;
+}
+
+#kc-content {
+    width: 100%;
+}
+
+#kc-content-wrapper {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10%;
+    position: relative;
+}
+
+#kc-content-wrapper::before {
+    content: "ALARIDO";
+    position: absolute;
+    left: 9%;
+    top: 42%;
+    transform: translateY(-50%);
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #222;
+}
+
+#kc-content-wrapper::after {
+    content: "Sistema Alarido";
+    position: absolute;
+    left: 13%;
+    bottom: 9%;
+    font-size: 20px;
+    color: #1f2937;
+}
+
+.login-pf-page .card-pf {
+    width: 440px;
+    max-width: 440px;
+    border: none;
+    border-radius: 8px;
+    padding: 42px 40px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    background: #ffffff;
+}
+
+#kc-page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.pf-v5-c-form__label,
+.pf-c-form__label,
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    height: 48px;
+    border: 1px solid #d1d5db !important;
+    border-radius: 0 !important;
+    background: #f3f4f6 !important;
+    font-size: 15px;
+    color: #111827;
+    padding: 0 14px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    border-color: #8b0053 !important;
+    box-shadow: 0 0 0 1px #8b0053 !important;
+}
+
+#kc-login,
+input[type="submit"] {
+    height: 52px;
+    border-radius: 8px !important;
+    border: none !important;
+    background: linear-gradient(90deg, #9b0f61, #5d006f) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 20px rgba(93, 0, 111, 0.25);
+}
+
+#kc-login:hover,
+input[type="submit"]:hover {
+    opacity: 0.95;
+}
+
+#kc-social-providers {
+    margin-top: 24px;
+}
+
+#kc-social-providers a {
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #111827;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .login-pf-page {
+        background: #f4f7fb !important;
+    }
+
+    #kc-content-wrapper {
+        justify-content: center;
+        padding: 24px;
+    }
+
+    #kc-content-wrapper::before,
+    #kc-content-wrapper::after {
+        display: none;
+    }
+
+    .login-pf-page .card-pf {
+        width: 100%;
+        max-width: 420px;
+    }
+}
